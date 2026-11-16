@@ -1,3 +1,5 @@
+import logging
+
 from langfuse import get_client, observe
 from langfuse.media import LangfuseMedia
 from pydantic import BaseModel
@@ -9,6 +11,8 @@ from app.pipeline.extraction.extractor import InvoiceExtractor, ReceiptExtractor
 from app.pipeline.extraction.schemas import ExtractedInvoice, ExtractedReceipt
 from app.pipeline.validation.schemas import ValidationResult
 from app.pipeline.validation.validator import DocumentValidator
+
+logger = logging.getLogger(__name__)
 
 
 class PipelineResult(BaseModel):
@@ -49,6 +53,7 @@ class DocumentService:
         document = BinaryContent(data=data, media_type=media_type)
         document_type = self._classifier.classify(document)
         langfuse.update_current_span(metadata={"document_type": document_type})
+        logger.info("Document classified as %s", document_type)
 
         if document_type == DocumentType.INVOICE:
             extraction = self._invoice_extractor.extract(document)

@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -10,17 +11,28 @@ from app.database.session import engine
 from app.pipeline.classification.classifier import DocumentClassifier
 from app.pipeline.extraction.extractor import InvoiceExtractor, ReceiptExtractor
 
+logging.basicConfig(
+    level=settings.log_level,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+# httpx logs every outbound request (OpenAI, Langfuse) at INFO; keep only its warnings.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Set up shared resources on startup and clean them up on shutdown."""
     with observability():
+        state = {
+            "classifier": DocumentClassifier(),
+            "invoice_extractor": InvoiceExtractor(),
+            "receipt_extractor": ReceiptExtractor(),
+        }
+        logger.info("Startup complete (environment=%s)", settings.environment)
         try:
-            yield {
-                "classifier": DocumentClassifier(),
-                "invoice_extractor": InvoiceExtractor(),
-                "receipt_extractor": ReceiptExtractor(),
-            }
+            yield state
         finally:
             engine.dispose()
 
