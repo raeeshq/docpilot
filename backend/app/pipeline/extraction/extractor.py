@@ -15,6 +15,7 @@ class InvoiceExtractor:
     def __init__(self) -> None:
         self._agent = Agent(
             llm_model(settings.openai.extraction_model),
+            name="extract-invoice",
             output_type=ExtractedInvoice,
             instructions=INSTRUCTIONS,
             model_settings={"thinking": settings.openai.extraction_reasoning_effort},
@@ -32,6 +33,7 @@ class ReceiptExtractor:
     def __init__(self) -> None:
         self._agent = Agent(
             llm_model(settings.openai.extraction_model),
+            name="extract-receipt",
             output_type=ExtractedReceipt,
             instructions=INSTRUCTIONS,
             model_settings={"thinking": settings.openai.extraction_reasoning_effort},

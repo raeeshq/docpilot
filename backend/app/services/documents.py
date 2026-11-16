@@ -1,3 +1,5 @@
+from langfuse import get_client, observe
+from langfuse.media import LangfuseMedia
 from pydantic import BaseModel
 from pydantic_ai import BinaryContent
 
@@ -32,10 +34,21 @@ class DocumentService:
         self._receipt_extractor = receipt_extractor
         self._validator = validator
 
+    @observe(name="process-document", capture_input=False)
     def process(self, data: bytes, media_type: str) -> PipelineResult:
-        """Classify the document, then extract and validate invoices and receipts."""
+        """Classify the document, then extract and validate invoices and receipts.
+
+        Each document is one Langfuse trace, with the file attached as its input.
+        """
+        langfuse = get_client()
+        langfuse.update_current_span(
+            input={
+                "document": LangfuseMedia(content_bytes=data, content_type=media_type)
+            }
+        )
         document = BinaryContent(data=data, media_type=media_type)
         document_type = self._classifier.classify(document)
+        langfuse.update_current_span(metadata={"document_type": document_type})
 
         if document_type == DocumentType.INVOICE:
             extraction = self._invoice_extractor.extract(document)

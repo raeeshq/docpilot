@@ -8,12 +8,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
-class CORSSettings(BaseModel):
-    """Browser origins allowed to call the API. Never include "*"."""
-
-    origins: list[str] = ["http://localhost:5173"]
-
-
 class DatabaseSettings(BaseModel):
     """Postgres connection settings."""
 
@@ -31,6 +25,20 @@ class OpenAISettings(BaseModel):
     max_retries: int = 2
 
 
+class LangfuseSettings(BaseModel):
+    """Langfuse project keys and the URL that traces are sent to."""
+
+    public_key: str
+    secret_key: SecretStr
+    base_url: str
+
+
+class CORSSettings(BaseModel):
+    """Browser origins allowed to call the API. Never include "*"."""
+
+    origins: list[str] = ["http://localhost:5173"]
+
+
 class Settings(BaseSettings):
     """Application settings."""
 
@@ -44,9 +52,10 @@ class Settings(BaseSettings):
 
     # The API docs (/docs, /redoc, /openapi.json) are only served in development.
     environment: Literal["development", "production"] = "production"
-    cors: CORSSettings = CORSSettings()
     database: DatabaseSettings
     openai: OpenAISettings
+    langfuse: LangfuseSettings
+    cors: CORSSettings = CORSSettings()
 
 
 settings = Settings()

@@ -15,6 +15,7 @@ class DocumentClassifier:
     def __init__(self) -> None:
         self._agent = Agent(
             llm_model(settings.openai.classification_model),
+            name="classify-document",
             output_type=ClassifierOutput,
             instructions=INSTRUCTIONS,
             model_settings={"thinking": settings.openai.classification_reasoning_effort},

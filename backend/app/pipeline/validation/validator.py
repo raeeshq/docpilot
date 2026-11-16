@@ -1,5 +1,7 @@
 from functools import partial
 
+from langfuse import observe
+
 from app.database.repositories.vendors import VendorRepository
 from app.pipeline.extraction.schemas import ExtractedInvoice, ExtractedReceipt
 from app.pipeline.validation.policy import ValidationPolicy
@@ -37,6 +39,7 @@ class DocumentValidator:
             partial(check_submission_window, window_days=policy.submission_window_days),
         ]
 
+    @observe(name="validate-document")
     def validate(
         self, extraction: ExtractedInvoice | ExtractedReceipt
     ) -> ValidationResult:
