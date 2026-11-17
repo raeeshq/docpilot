@@ -14,6 +14,13 @@ class DatabaseSettings(BaseModel):
     url: SecretStr
 
 
+class SupabaseSettings(BaseModel):
+    """Supabase project URL and publishable key."""
+
+    url: str
+    publishable_key: str
+
+
 class OpenAISettings(BaseModel):
     """OpenAI API settings."""
 
@@ -54,6 +61,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "production"] = "production"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     database: DatabaseSettings
+    supabase: SupabaseSettings
     openai: OpenAISettings
     langfuse: LangfuseSettings
     cors: CORSSettings = CORSSettings()

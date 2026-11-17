@@ -1,5 +1,8 @@
 import { apiUrl } from "@/lib/env"
+import { supabase } from "@/lib/supabase"
 import type { DocumentResponse } from "@/lib/types"
+
+const SESSION_EXPIRED_MESSAGE = "Your session expired. Please sign in again."
 
 export async function processDocument(
   file: File,
@@ -8,10 +11,17 @@ export async function processDocument(
   const body = new FormData()
   body.append("file", file)
 
+  // getSession refreshes the access token first if it has expired
+  const { data } = await supabase.auth.getSession()
+  if (!data.session) {
+    throw new Error(SESSION_EXPIRED_MESSAGE)
+  }
+
   let response: Response
   try {
     response = await fetch(`${apiUrl}/documents`, {
       method: "POST",
+      headers: { Authorization: `Bearer ${data.session.access_token}` },
       body,
       signal,
     })
@@ -24,6 +34,9 @@ export async function processDocument(
     throw error
   }
 
+  if (response.status === 401) {
+    throw new Error(SESSION_EXPIRED_MESSAGE)
+  }
   if (!response.ok) {
     throw new Error(await errorMessage(response))
   }

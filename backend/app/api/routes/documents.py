@@ -1,6 +1,6 @@
-from fastapi import APIRouter, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
 
-from app.api.dependencies import DocumentServiceDep
+from app.api.dependencies import DocumentServiceDep, get_current_user_id
 from app.api.schemas import DocumentResponse
 from app.pipeline.classification.schemas import DocumentType
 
@@ -11,7 +11,12 @@ MESSAGES = {
     DocumentType.OTHER: "Only invoices and receipts are supported.",
 }
 
-router = APIRouter(prefix="/documents", tags=["documents"])
+# Every document route requires a signed-in user.
+router = APIRouter(
+    prefix="/documents",
+    tags=["documents"],
+    dependencies=[Depends(get_current_user_id)],
+)
 
 
 @router.post("")

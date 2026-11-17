@@ -2,7 +2,7 @@
 
 `app.core.config` builds its settings at import time, so dummy values are set here
 before anything imports `app`. Real environment variables and `.env` entries are
-overridden, so tests never touch a real database, OpenAI or Langfuse.
+overridden, so tests never touch a real database, Supabase, OpenAI or Langfuse.
 """
 
 import os
@@ -11,6 +11,8 @@ os.environ.update(
     {
         "ENVIRONMENT": "development",
         "DATABASE_URL": "postgresql+psycopg://test:test@localhost:5432/test",
+        "SUPABASE_URL": "http://localhost",
+        "SUPABASE_PUBLISHABLE_KEY": "test",
         "OPENAI_API_KEY": "test",
         "LANGFUSE_PUBLIC_KEY": "test",
         "LANGFUSE_SECRET_KEY": "test",

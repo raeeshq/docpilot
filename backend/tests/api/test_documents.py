@@ -1,7 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api.dependencies import get_current_user_id
 from app.api.routes import documents
+from app.main import app
 from app.pipeline.classification.schemas import DocumentType
 from app.pipeline.validation.schemas import Decision, ValidationResult
 from app.services.documents import PipelineResult
@@ -70,4 +72,26 @@ def test_requires_a_file(client, document_service) -> None:
     response = client.post("/documents")
 
     assert response.status_code == 422
+    assert document_service.calls == []
+
+
+def test_requires_a_token(client, document_service) -> None:
+    del app.dependency_overrides[get_current_user_id]
+
+    response = upload(client)
+
+    assert response.status_code == 401
+    assert document_service.calls == []
+
+
+def test_rejects_an_invalid_token(client, document_service) -> None:
+    del app.dependency_overrides[get_current_user_id]
+
+    response = client.post(
+        "/documents",
+        files={"file": ("doc", PDF, "application/pdf")},
+        headers={"Authorization": "Bearer not-a-jwt"},
+    )
+
+    assert response.status_code == 401
     assert document_service.calls == []
