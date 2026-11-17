@@ -18,7 +18,9 @@ class DocumentClassifier:
             name="classify-document",
             output_type=ClassifierOutput,
             instructions=INSTRUCTIONS,
-            model_settings={"thinking": settings.openai.classification_reasoning_effort},
+            model_settings={
+                "thinking": settings.openai.classification_reasoning_effort
+            },
             retries={"output": settings.openai.max_retries},
         )
 

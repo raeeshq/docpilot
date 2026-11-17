@@ -7,10 +7,34 @@ from sqlalchemy.orm import Session
 from app.database.models import Vendor
 
 LEGAL_SUFFIXES = {
-    "inc", "incorporated", "corp", "corporation", "co", "company",
-    "llc", "llp", "lp", "ltd", "limited", "plc",
-    "pvt", "private", "pte", "pty",
-    "gmbh", "ag", "sa", "sas", "sarl", "srl", "spa", "bv", "nv", "oy", "ab", "kk",
+    "inc",
+    "incorporated",
+    "corp",
+    "corporation",
+    "co",
+    "company",
+    "llc",
+    "llp",
+    "lp",
+    "ltd",
+    "limited",
+    "plc",
+    "pvt",
+    "private",
+    "pte",
+    "pty",
+    "gmbh",
+    "ag",
+    "sa",
+    "sas",
+    "sarl",
+    "srl",
+    "spa",
+    "bv",
+    "nv",
+    "oy",
+    "ab",
+    "kk",
 }
 
 
