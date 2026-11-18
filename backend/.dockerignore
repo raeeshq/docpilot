@@ -1,0 +1,22 @@
+# Secrets are supplied as env vars at runtime, never baked into the image.
+.env
+.env.*
+
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+**/.ipynb_checkpoints/
+
+tests/
+evals/
+scripts/
+dist/
+
+Dockerfile
+.dockerignore
+
+*.log
+.vscode/
+**/.DS_Store
+**/*.sw?
