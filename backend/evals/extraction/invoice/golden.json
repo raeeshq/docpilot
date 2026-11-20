@@ -1,0 +1,67 @@
+[
+  {
+    "file": "doc01.pdf",
+    "expected": {
+      "vendor_name": "Brightline Analytics, Inc.",
+      "invoice_number": "INV-2026-10417",
+      "invoice_date": "2026-10-03",
+      "due_date": "2026-11-02",
+      "total_amount": "39673.63",
+      "currency": "USD",
+      "unreadable_fields": []
+    }
+  },
+  {
+    "file": "doc02.png",
+    "expected": {
+      "vendor_name": "Kessler Feinmechanik GmbH",
+      "invoice_number": "RE-2026-03187",
+      "invoice_date": "2026-03-04",
+      "due_date": "2026-04-03",
+      "total_amount": "12015.43",
+      "currency": "EUR",
+      "unreadable_fields": []
+    }
+  },
+  {
+    "file": "doc03.pdf",
+    "expected": {
+      "vendor_name": "Maya Ortiz Photography",
+      "invoice_number": null,
+      "invoice_date": "2026-08-14",
+      "due_date": null,
+      "total_amount": "1850.00",
+      "currency": null,
+      "unreadable_fields": []
+    }
+  },
+  {
+    "file": "doc04.jpg",
+    "expected": {
+      "vendor_name": "Hollins & Pratt Electrical Ltd",
+      "invoice_number": null,
+      "invoice_date": "2026-09-14",
+      "due_date": null,
+      "total_amount": null,
+      "currency": "GBP",
+      "unreadable_fields": [
+        "invoice_number",
+        "total_amount"
+      ]
+    }
+  },
+  {
+    "file": "doc05.pdf",
+    "expected": {
+      "vendor_name": "Cedar Ridge Industrial Supply Co.",
+      "invoice_number": "CR-558204",
+      "invoice_date": null,
+      "due_date": "2026-11-26",
+      "total_amount": "16355.51",
+      "currency": "USD",
+      "unreadable_fields": [
+        "invoice_date"
+      ]
+    }
+  }
+]
