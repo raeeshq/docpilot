@@ -1,0 +1,34 @@
+[
+  {
+    "file": "doc01.pdf",
+    "expected": "invoice"
+  },
+  {
+    "file": "doc02.png",
+    "expected": "invoice"
+  },
+  {
+    "file": "doc03.jpg",
+    "expected": "receipt"
+  },
+  {
+    "file": "doc04.png",
+    "expected": "receipt"
+  },
+  {
+    "file": "doc05.pdf",
+    "expected": "other"
+  },
+  {
+    "file": "doc06.png",
+    "expected": "other"
+  },
+  {
+    "file": "doc07.jpg",
+    "expected": "unreadable"
+  },
+  {
+    "file": "doc08.jpg",
+    "expected": "unreadable"
+  }
+]

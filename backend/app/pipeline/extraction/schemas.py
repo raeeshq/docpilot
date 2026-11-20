@@ -19,12 +19,12 @@ ReceiptField = Literal[
 
 
 class ExpenseCategory(StrEnum):
-    TRAVEL = "travel"  # flights, taxis, trains, fuel, parking
-    LODGING = "lodging"  # hotels
-    MEALS = "meals"  # restaurants, coffee, food
-    OFFICE_SUPPLIES = "office_supplies"  # stationery, small equipment, software
-    TRAINING = "training"  # courses, conferences, books
-    OTHER = "other"  # personal purchases and anything that doesn't fit
+    TRAVEL = "travel"
+    LODGING = "lodging"
+    MEALS = "meals"
+    OFFICE_SUPPLIES = "office_supplies"
+    TRAINING = "training"
+    OTHER = "other"
 
 
 class ExtractedInvoice(BaseModel):
