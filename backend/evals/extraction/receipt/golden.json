@@ -1,0 +1,60 @@
+[
+  {
+    "file": "doc01.jpg",
+    "expected": {
+      "merchant_name": "The Copper Ladle",
+      "receipt_date": "2026-10-14",
+      "total_amount": "163.37",
+      "currency": "USD",
+      "category": "meals",
+      "unreadable_fields": []
+    }
+  },
+  {
+    "file": "doc02.png",
+    "expected": {
+      "merchant_name": "Paper Trail Office Supply Co.",
+      "receipt_date": null,
+      "total_amount": "72.70",
+      "currency": null,
+      "category": "office_supplies",
+      "unreadable_fields": []
+    }
+  },
+  {
+    "file": "doc03.pdf",
+    "expected": {
+      "merchant_name": "Harborview Suites",
+      "receipt_date": null,
+      "total_amount": null,
+      "currency": "USD",
+      "category": "lodging",
+      "unreadable_fields": [
+        "receipt_date",
+        "total_amount"
+      ]
+    }
+  },
+  {
+    "file": "doc04.jpg",
+    "expected": {
+      "merchant_name": "Taxi Kranich Berlin",
+      "receipt_date": "2026-11-07",
+      "total_amount": "28.00",
+      "currency": "EUR",
+      "category": "travel",
+      "unreadable_fields": []
+    }
+  },
+  {
+    "file": "doc05.pdf",
+    "expected": {
+      "merchant_name": "Pinnacle Group LLC",
+      "receipt_date": "2026-10-22",
+      "total_amount": "1190.00",
+      "currency": "USD",
+      "category": "training",
+      "unreadable_fields": []
+    }
+  }
+]

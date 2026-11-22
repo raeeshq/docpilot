@@ -2,12 +2,7 @@
 // Decimals arrive as strings and dates as YYYY-MM-DD.
 
 type ExpenseCategory =
-  | "travel"
-  | "lodging"
-  | "meals"
-  | "office_supplies"
-  | "training"
-  | "other"
+  "travel" | "lodging" | "meals" | "office_supplies" | "training" | "other"
 
 type InvoiceField =
   | "vendor_name"
