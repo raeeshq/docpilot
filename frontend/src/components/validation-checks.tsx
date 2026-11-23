@@ -16,13 +16,12 @@ export function ValidationChecks({
     <section className="border-t pt-7">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold">Automatic checks</h3>
+          <h3 className="text-base font-semibold">Checks</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Rules that decide whether this {document.document_type} can be
-            approved automatically.
+            Your approval rules for this {document.document_type}.
           </p>
         </div>
-        <Badge variant={issues.length ? "warning" : "success"}>
+        <Badge variant={issues.length ? "destructive" : "success"}>
           {issues.length} {issues.length === 1 ? "issue" : "issues"}
         </Badge>
       </div>
@@ -31,7 +30,7 @@ export function ValidationChecks({
         <ul className="mt-4 space-y-2">
           {issues.map((issue) => (
             <li key={`${issue.type}-${issue.field}`}>
-              <Alert variant="warning">
+              <Alert variant="destructive">
                 <TriangleAlert />
                 <AlertTitle>
                   {FIELD_LABELS[issue.field] ?? formatLabel(issue.field)}

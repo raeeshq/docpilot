@@ -39,14 +39,14 @@ function outcome(result: DocumentResponse) {
     ? ({
         variant: "success",
         badge: "Approved",
-        title: "Approved automatically",
-        description: "All automatic checks passed.",
+        title: "Approved",
+        description: "All checks passed.",
       } as const)
     : ({
-        variant: "warning",
+        variant: "destructive",
         badge: "Needs review",
         title: "Needs review",
-        description: `${count} ${count === 1 ? "issue" : "issues"} found by the automatic checks. A person should review this ${result.document_type}.`,
+        description: `${count} ${count === 1 ? "issue" : "issues"}.`,
       } as const)
 }
 
@@ -74,13 +74,11 @@ export function ResultStep({ upload, result, onReset }: ResultStepProps) {
     result.document_type === "invoice" || result.document_type === "receipt"
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10">
+    <main className="mx-auto w-full max-w-6xl px-6 py-10">
       <p className="text-sm text-muted-foreground">Step 3 of 3</p>
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-        Review the result
-      </h1>
+      <h1 className="mt-1 text-2xl font-semibold tracking-tight">Result</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Compare the extracted fields with the original document.
+        Compare with your document.
       </p>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">

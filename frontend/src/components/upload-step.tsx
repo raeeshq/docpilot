@@ -14,7 +14,12 @@ import {
 import { formatFileSize } from "@/lib/format"
 
 // Same limits as the backend (backend/app/api/routes/documents.py).
-const ACCEPTED_TYPES = ["application/pdf", "image/png", "image/jpeg"]
+const FILE_TYPE_LABELS: Record<string, string> = {
+  "application/pdf": "PDF",
+  "image/png": "PNG",
+  "image/jpeg": "JPEG",
+}
+const ACCEPTED_TYPES = Object.keys(FILE_TYPE_LABELS)
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 
 interface UploadStepProps {
@@ -51,18 +56,17 @@ export function UploadStep({
   const browse = () => inputRef.current?.click()
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10">
+    <main className="mx-auto w-full max-w-6xl px-6 py-10">
       <Button variant="ghost" onClick={onBack} className="-ml-2.5">
         <ArrowLeft data-icon="inline-start" />
         Back
       </Button>
       <p className="mt-5 text-sm text-muted-foreground">Step 1 of 3</p>
       <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-        Choose an invoice or receipt
+        Upload a document
       </h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Check the preview first. The file is only sent for processing after you
-        confirm.
+        Preview it before you continue.
       </p>
 
       {shownError && (
@@ -78,9 +82,10 @@ export function UploadStep({
             <DocumentPreview file={upload.file} url={upload.previewUrl} />
             <Card className="h-fit">
               <CardHeader>
-                <CardTitle>Ready to process</CardTitle>
-                <CardDescription className="break-all">
-                  {upload.file.name} · {formatFileSize(upload.file.size)}
+                <CardTitle className="break-all">{upload.file.name}</CardTitle>
+                <CardDescription>
+                  {FILE_TYPE_LABELS[upload.file.type]} ·{" "}
+                  {formatFileSize(upload.file.size)}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -88,11 +93,10 @@ export function UploadStep({
                   Choose a different file
                 </Button>
                 <p className="border-t pt-4 text-sm leading-6 text-muted-foreground">
-                  DocPilot classifies the document, extracts its fields, and
-                  checks them against the approval rules.
+                  Next, we'll check it against your approval rules.
                 </p>
                 <Button size="lg" className="w-full" onClick={onProcess}>
-                  Process document
+                  Continue
                 </Button>
               </CardContent>
             </Card>

@@ -1,38 +1,27 @@
-import { useAuth } from "@/components/auth-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { supabase } from "@/lib/supabase"
 
 const STEPS = [
-  ["Upload a document", "Choose an invoice or receipt and check the preview."],
-  [
-    "Run the pipeline",
-    "Classify the document, extract its fields, and check them against the approval rules.",
-  ],
-  [
-    "Review the result",
-    "See the decision, the extracted fields, and any issues that need a person.",
-  ],
+  ["Upload", "Add an invoice or receipt."],
+  ["Check", "DocPilot reads it and applies your approval rules."],
+  ["Result", "See if it's approved or needs review."],
 ] as const
 
 export function WelcomePage({ onStart }: { onStart: () => void }) {
-  const { session } = useAuth()
-
   return (
-    <main className="mx-auto flex min-h-svh max-w-3xl flex-col justify-center px-6 py-12">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-12">
       <Card className="w-full gap-0 py-0">
         <CardHeader className="border-b p-8 sm:p-10">
           <p className="text-sm font-medium text-muted-foreground">DocPilot</p>
           <h1 className="pt-2 text-3xl font-semibold tracking-tight">
-            Document review
+            Review invoices and receipts
           </h1>
           <p className="max-w-xl pt-1 text-base leading-7 text-muted-foreground">
-            Upload an invoice or receipt, run it through the review pipeline,
-            and see whether it can be approved automatically.
+            Upload a document to see if it can be approved.
           </p>
           <div className="pt-5">
             <Button size="lg" onClick={onStart}>
-              Review a document
+              Upload a document
             </Button>
           </div>
         </CardHeader>
@@ -56,20 +45,6 @@ export function WelcomePage({ onStart }: { onStart: () => void }) {
           </ol>
         </CardContent>
       </Card>
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        Signed in as{" "}
-        <span className="font-medium text-foreground">
-          {session?.user.email}
-        </span>{" "}
-        ·{" "}
-        <Button
-          variant="link"
-          className="h-auto p-0 text-muted-foreground hover:text-foreground"
-          onClick={() => void supabase.auth.signOut()}
-        >
-          Sign out
-        </Button>
-      </p>
     </main>
   )
 }

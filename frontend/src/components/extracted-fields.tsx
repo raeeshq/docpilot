@@ -57,9 +57,9 @@ export function ExtractedFields({ document }: { document: ProcessedDocument }) {
 
   return (
     <section>
-      <h3 className="text-base font-semibold">Extracted fields</h3>
+      <h3 className="text-base font-semibold">Details</h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        The values read from the {document.document_type}.
+        Read from the {document.document_type}.
       </p>
       <dl className="mt-4 grid gap-2 sm:grid-cols-2">
         {fieldRows(document).map(({ key, value }) => (

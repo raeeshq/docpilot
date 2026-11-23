@@ -57,13 +57,15 @@ export function ReviewFlow() {
   }
 
   return (
-    <div className="min-h-svh">
-      {view !== "welcome" && (
-        <AppHeader
-          onHome={() => reset("welcome")}
-          onNewDocument={() => reset("upload")}
-        />
-      )}
+    <div className="flex min-h-svh flex-col">
+      <AppHeader
+        onHome={() => reset("welcome")}
+        onNewDocument={
+          view === "processing" || view === "result"
+            ? () => reset("upload")
+            : undefined
+        }
+      />
 
       {view === "welcome" && <WelcomePage onStart={() => reset("upload")} />}
       {view === "upload" && (

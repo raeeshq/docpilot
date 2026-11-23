@@ -6,22 +6,9 @@ import { cn } from "@/lib/utils"
 
 // The backend runs these in one request, so progress is estimated from elapsed time.
 const STEPS = [
-  {
-    title: "Classify document",
-    description: "Checking whether the upload is an invoice or a receipt.",
-    startsAtMs: 0,
-  },
-  {
-    title: "Extract fields",
-    description: "Reading the vendor, dates, amounts, and currency.",
-    startsAtMs: 2500,
-  },
-  {
-    title: "Validate against rules",
-    description:
-      "Checking vendors, dates, approval limits, and expense policy.",
-    startsAtMs: 7000,
-  },
+  { title: "Finding the document type", startsAtMs: 0 },
+  { title: "Reading the details", startsAtMs: 2500 },
+  { title: "Checking your approval rules", startsAtMs: 7000 },
 ]
 const LAST_STEP_STARTS_AT_MS = STEPS[STEPS.length - 1].startsAtMs
 
@@ -43,7 +30,7 @@ export function ProcessingStep({ filename }: { filename: string }) {
   )
 
   return (
-    <main className="mx-auto flex min-h-[70vh] max-w-2xl items-center px-6 py-12 text-center">
+    <main className="mx-auto flex min-h-[70vh] w-full max-w-2xl items-center px-6 py-12 text-center">
       <Card className="w-full p-8 sm:p-10">
         <LoaderCircle
           className="mx-auto size-9 animate-spin text-muted-foreground"
@@ -51,14 +38,10 @@ export function ProcessingStep({ filename }: { filename: string }) {
         />
         <p className="mt-4 text-sm text-muted-foreground">Step 2 of 3</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-          Processing document
+          Taking a look
         </h1>
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
-          Running the review pipeline for{" "}
-          <span className="font-medium break-all text-foreground">
-            {filename}
-          </span>
-          .
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 break-all text-muted-foreground">
+          {filename}
         </p>
 
         <ol
@@ -72,13 +55,13 @@ export function ProcessingStep({ filename }: { filename: string }) {
               <li
                 key={step.title}
                 className={cn(
-                  "flex gap-4 rounded-lg border p-4 transition-colors",
+                  "flex items-center gap-4 rounded-lg border p-4 transition-colors",
                   active ? "border-ring/50 bg-muted/50" : "bg-card"
                 )}
               >
                 <span
                   className={cn(
-                    "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium",
+                    "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium",
                     completed && "bg-primary text-primary-foreground",
                     active && "border bg-card",
                     !completed && !active && "bg-muted text-muted-foreground"
@@ -95,25 +78,24 @@ export function ProcessingStep({ filename }: { filename: string }) {
                     index + 1
                   )}
                 </span>
-                <div>
-                  <p
-                    className={cn(
-                      "text-sm font-medium",
-                      !completed && !active && "text-muted-foreground"
-                    )}
-                  >
-                    {step.title}
-                  </p>
-                  <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
+                <p
+                  className={cn(
+                    "text-sm font-medium",
+                    !completed && !active && "text-muted-foreground"
+                  )}
+                >
+                  {step.title}
+                </p>
               </li>
             )
           })}
         </ol>
 
-        <p aria-live="polite" className="mt-6 text-xs text-muted-foreground">
+        <p className="mt-6 text-xs text-muted-foreground">
+          Keep this page open until it's done.
+        </p>
+        {/* Announces progress to screen readers; the highlighted step shows it on screen */}
+        <p aria-live="polite" className="sr-only">
           Current step: {STEPS[activeIndex].title}
         </p>
       </Card>
