@@ -26,7 +26,7 @@ class OpenAISettings(BaseModel):
 
     api_key: SecretStr
     classification_model: str = "gpt-5.4-mini"
-    extraction_model: str = "gpt-5.4-mini"
+    extraction_model: str = "gpt-6.1-terra"
     classification_reasoning_effort: ThinkingLevel = False
     extraction_reasoning_effort: ThinkingLevel = False
     max_retries: int = 2
