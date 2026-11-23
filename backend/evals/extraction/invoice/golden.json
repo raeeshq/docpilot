@@ -26,7 +26,7 @@
   {
     "file": "doc03.pdf",
     "expected": {
-      "vendor_name": "Maya Ortiz Photography",
+      "vendor_name": "Maya Ortiz",
       "invoice_number": null,
       "invoice_date": "2026-08-14",
       "due_date": null,

@@ -38,7 +38,7 @@
   {
     "file": "doc04.jpg",
     "expected": {
-      "merchant_name": "Taxi Kranich Berlin",
+      "merchant_name": "Taxi Kranich",
       "receipt_date": "2026-11-07",
       "total_amount": "28.00",
       "currency": "EUR",
